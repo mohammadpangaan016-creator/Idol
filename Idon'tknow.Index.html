@@ -1,0 +1,84 @@
+<script>
+  const messageLines = [
+    "Uhmmm… hey ", // lalagyan ng name
+    "Matagal na itong lihim na nanahan sa aking dibdib,",
+    "Simula pa noong tayo’y mga batang nangangarap lamang.",
+    "Noong ika-limang baitang,",
+    "Hindi ko pa alam ang tawag sa nararamdaman—",
+    "Ngunit sa tuwing ngumingiti ka,",
+    "May kung anong biglang tumitibok nang mas mabilis.",
+    "Lumipas ang mga taon,",
+    "Nagbago ang oras, ang mundo, pati ang ating mga landas.",
+    "Ngunit ang damdaming minsang isinilang,",
+    "Ay hindi kailanman tuluyang naglaho.",
+    "Pinili kong itago,",
+    "Ibaon sa katahimikan,",
+    "Dahil natakot akong masira ang kung anong meron—",
+    "Kahit wala pa talaga.",
+    "Araw-araw kong sinanay ang sarili",
+    "Na manahimik,",
+    "Na magpanggap na wala lang.",
+    "Ngunit sa bawat alaala,",
+    "Sa bawat biglaang paggunita sa’yo,",
+    "Lalong lumalalim ang damdaming pilit kong ikinukubli.",
+    "At ngayon,",
+    "Hindi na kayang manatiling lihim ng puso ko.",
+    "Hindi na nito kayang magkunwari.",
+    "Pagod na itong manahimik,",
+    "Pagod na itong maghintay sa tamang panahon",
+    "Na baka hindi naman talaga darating.",
+    "Kaya heto ako,",
+    "Hindi upang humiling,",
+    "Hindi upang magpilit,",
+    "Kundi upang maging tapat.",
+    "Mayroon akong malaking paghanga sa’yo,",
+    "At matagal na kitang gusto—",
+    "Mula pa noong ika-limang baitang.",
+    "Ngayon ko lamang nahanap ang lakas ng loob",
+    "Upang aminin ang matagal nang sinisigaw ng puso ko.",
+    "Kung tatanggapin mo man o hindi,",
+    "Sapat na sa akin na nalaman mo ang katotohanan.",
+    "Dahil minsan sa buhay ko,",
+    "Pinili kong maging tapat kaysa manatiling tahimik.",
+    "Take care. ♥"
+  ];
+
+  function sayUhmmm() {
+    const name = document.getElementById('nameInput').value.trim();
+    const result = document.getElementById('result');
+
+    if (!name) {
+      result.textContent = "Uhmmm… you didn’t type anything 😅";
+      return;
+    }
+
+    createHearts(30);
+    result.innerHTML = "";
+
+    let i = 0;
+
+    function typeLine() {
+      if (i < messageLines.length) {
+        let line = messageLines[i];
+        if (i === 0) line += name + " 😳";
+        const p = document.createElement("p");
+        result.appendChild(p);
+
+        let j = 0;
+        function typeChar() {
+          if (j < line.length) {
+            p.textContent += line[j];
+            j++;
+            setTimeout(typeChar, 45);
+          } else {
+            i++;
+            setTimeout(typeLine, 350);
+          }
+        }
+        typeChar();
+      }
+    }
+
+    typeLine();
+  }
+</script>
